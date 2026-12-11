@@ -86,7 +86,7 @@ gallery:
 # Uncomment once a browser demo is ready (self-hosted or external):
 # demo:
 #   mode: external
-#   url: https://demos.snackpackgames.com/fiber/
+#   url: https://demos.snackpack.games/fiber/
 #   label: Play Fiber Demo
 #   aspectRatio: "16/9"
 links: {}

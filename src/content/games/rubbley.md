@@ -106,4 +106,4 @@ links: {}
 - **Gravity Wells & Slingshots:** Ride pulsing gravity wells and spin past planetary rims to chain together playful orbital maneuvers.
 
 ### Browser Demo Slot
-When your web export is ready, drop the build files into `public/demos/rubbley/` (or point `demo.url` to an itch.io / Cloudflare R2 URL) to make it playable live at `snackpackgames.com/play/rubbley`.
+When your web export is ready, drop the build files into `public/demos/rubbley/` (or point `demo.url` to an itch.io / Cloudflare R2 URL) to make it playable live at `snackpack.games/play/rubbley`.

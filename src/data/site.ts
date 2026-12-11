@@ -48,6 +48,6 @@ export const SITE = {
     github: 'https://github.com/snackpackgames',
     bluesky: null,
     discord: null,
-    email: 'hello@snackpackgames.com',
+    email: 'hello@snackpack.games',
   } satisfies StudioLinks,
 } as const;
