@@ -1,8 +1,8 @@
 ---
 title: Ansible
-tagline: Neon-lit frontier station, rogue drifters, and turn-based sci-fi deckbuilding across the void.
+tagline: Neon-lit frontier station, rogue drifters, and turn-based, sci-fi RPG combat across the void.
 summary: >-
-  A PS1-inspired space-western sci-fi deckbuilder in development at Snackpack
+  A PS1-inspired space-western sci-fi RPG in development at Snackpack
   Games. Lead the Drifter Squad through turn-based frontier shootouts, swarm
   targeting tactics, and dramatic camera cut-ins.
 order: 3
@@ -12,7 +12,7 @@ releaseWindow: In Development
 genres:
   - Sci-Fi
   - Space Western
-  - Deckbuilder
+  - RPG
 platforms:
   - PC
   - Web
@@ -101,7 +101,7 @@ links: {}
 
 ## About Ansible
 
-**Ansible** is an upcoming sci-fi space-western deckbuilder in development at Snackpack Games. Command the **Drifter Squad** in turn-based frontier encounters lit by electric cyan and magenta neon, pairing tactical targeting modes with punchy PS1-era low-poly camera cut-ins.
+**Ansible** is an upcoming turn-based sci-fi space-western RPG in development at Snackpack Games. Command the **Drifter Squad** in turn-based frontier encounters lit by electric cyan and magenta neon, pairing tactical targeting modes with punchy PS1-era low-poly camera cut-ins.
 
 ### What's Taking Shape
 - **Tactical Frontier Combat:** Manage action points, turn order, and squad synergies across single-target locks, row sweeps, splash ordnance, and multi-bounce ricochet trick shots.
