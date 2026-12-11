@@ -40,7 +40,7 @@ export const SITE = {
   tagline: "Let's Play :)",
   description:
     "Independent game studio by Brendon Roberto, Stephen Cassidy, and Dana Cassidy — home of Rubbley, Fiber, Ansible, and The Cosmic Parade. Let's Play :) right in your browser or on itch.io and Steam.",
-  url: 'https://snackpackgames.com',
+  url: 'https://snackpack.games',
   links: {
     // Fill these in once your studio pages are live; null renders a clean "Coming Soon" state where appropriate.
     itch: null,
