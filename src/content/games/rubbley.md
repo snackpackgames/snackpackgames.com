@@ -8,7 +8,7 @@ summary: >-
 order: 1
 featured: true
 status: playable-demo
-releaseWindow: Demo Harness Live
+releaseWindow: Playtest Build Live
 genres:
   - Arcade
   - Gravity Physics
@@ -76,20 +76,23 @@ gallery:
     kind: concept
     fit: contain
 demo:
-  mode: self-hosted
-  url: /demos/rubbley/index.html
+  mode: external
+  url: https://snackpackgames.github.io/Rubbley/
+  embedExternal: true
   label: Play Browser Demo
   aspectRatio: "16/9"
   controls:
-    - keys: Click / Tap
-      action: Drop blocks (placeholder harness)
-    - keys: Space
-      action: Shake the stack
-    - keys: R
-      action: Reset canvas
+    - keys: Left Click / LT
+      action: Attract & tether
+    - keys: Right Click / RT
+      action: Repel
+    - keys: Space / A-B-X-Y
+      action: Spin
+    - keys: WASD / Arrows
+      action: Nudge movement
   note: >-
-    Placeholder interactive harness — replace public/demos/rubbley/ with your
-    actual Rubbley web export whenever it is ready.
+    Live playtest build embedded from snackpackgames.github.io/Rubbley — tracks
+    the latest main branch and supports mouse, keyboard, gamepad, or touch.
 links: {}
   # Uncomment once your store pages are live:
   # itch: https://snackpackgames.itch.io/rubbley
@@ -105,5 +108,5 @@ links: {}
 - **Mass Absorption & Growth:** Scoop up surrounding rubble as you fly so Rubbley grows chunkier and gains new momentum.
 - **Gravity Wells & Slingshots:** Ride pulsing gravity wells and spin past planetary rims to chain together playful orbital maneuvers.
 
-### Browser Demo Slot
-When your web export is ready, drop the build files into `public/demos/rubbley/` (or point `demo.url` to an itch.io / Cloudflare R2 URL) to make it playable live at `snackpack.games/play/rubbley`.
+### Playable Browser Build
+Try the live playtest build right in your browser at `/play/rubbley` — it embeds the latest `main` build directly from `snackpackgames.github.io/Rubbley/`.
