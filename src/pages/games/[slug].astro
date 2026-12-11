@@ -1,0 +1,331 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GameCover from '../../components/GameCover.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import GalleryGrid from '../../components/GalleryGrid.astro';
+import { ACCENT_STYLES, STATUS_META, sortGames } from '../../lib/games';
+
+export async function getStaticPaths() {
+  const games = sortGames(await getCollection('games'));
+  return games.map((game) => ({
+    params: { slug: game.id },
+    props: {
+      game,
+      otherGames: games.filter((g) => g.id !== game.id),
+    },
+  }));
+}
+
+const { game, otherGames } = Astro.props;
+const { Content } = await render(game);
+const accent = ACCENT_STYLES[game.data.accent];
+const status = STATUS_META[game.data.status];
+
+const isFootage = (kind: string) => kind === 'screenshot' || kind === 'video';
+const footage = game.data.gallery.filter((item) => isFootage(item.kind));
+const artwork = game.data.gallery.filter((item) => !isFootage(item.kind));
+---
+
+<BaseLayout title={game.data.title} description={game.data.summary}>
+  <article class="mx-auto max-w-6xl px-5 pt-10 pb-16">
+    <a
+      href="/#games"
+      class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#9eb8aa] transition-colors hover:text-[#f2f7f2]"
+    >
+      ← Back to all games
+    </a>
+
+    <!-- Hero Banner -->
+    <div class="mt-5 panel-arcade overflow-hidden rounded-3xl">
+      <div class="grid lg:grid-cols-12">
+        <div class="lg:col-span-6 border-b-2 lg:border-b-0 lg:border-r-2 border-[#2c4c3f]">
+          <GameCover game={game} class="aspect-[16/10] h-full w-full" />
+        </div>
+
+        <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span
+                class:list={[
+                  'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-semibold',
+                  status.badge,
+                ]}
+              >
+                <span class:list={['h-2 w-2 rounded-full', status.dot]} />
+                {status.label}
+              </span>
+              {game.data.releaseWindow && (
+                <span class="rounded-full border border-[#2c4c3f] bg-[#0c1713] px-3 py-1 font-mono text-xs text-[#9eb8aa]">
+                  {game.data.releaseWindow}
+                </span>
+              )}
+            </div>
+
+            {game.data.logoImage ? (
+              <div class="mt-4">
+                <h1 class="sr-only">{game.data.title}</h1>
+                <div
+                  class:list={[
+                    'inline-flex max-w-xs items-center overflow-hidden rounded-2xl',
+                    game.data.logoBlendScreen ? '' : 'border border-[#2c4c3f] bg-[#050a08] p-2',
+                  ]}
+                >
+                  <img
+                    src={game.data.logoImage}
+                    alt={`${game.data.title} logo`}
+                    class:list={[
+                      'max-h-24 w-auto object-contain',
+                      game.data.logoBlendScreen ? 'mix-blend-screen -my-5' : '',
+                    ]}
+                  />
+                </div>
+              </div>
+            ) : (
+              <h1 class="mt-4 text-4xl font-bold text-[#f2f7f2] sm:text-5xl">
+                {game.data.title}
+              </h1>
+            )}
+
+            <p class:list={['mt-3 text-lg font-semibold', accent.text]}>
+              {game.data.tagline}
+            </p>
+            <p class="mt-3 text-sm leading-relaxed text-[#9eb8aa] sm:text-base">
+              {game.data.summary}
+            </p>
+
+            <div class="mt-5 flex flex-wrap gap-2">
+              {game.data.genres.map((genre) => (
+                <span class:list={['rounded-lg border px-2.5 py-1 font-mono text-xs font-medium', accent.tag]}>
+                  {genre}
+                </span>
+              ))}
+              {game.data.platforms.map((platform) => (
+                <span class="rounded-lg border border-[#2c4c3f] bg-[#0c1713] px-2.5 py-1 font-mono text-xs text-[#9eb8aa]">
+                  {platform}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-[#2c4c3f]">
+            <StoreButtons game={game} />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screenshots, Footage & Art -->
+    {game.data.gallery.length > 0 && (
+      <section id="media" class="mt-12 scroll-mt-24">
+        {footage.length > 0 && (
+          <div>
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p class:list={['font-mono text-xs font-bold uppercase tracking-widest', accent.text]}>
+                  In Motion
+                </p>
+                <h2 class="mt-1 text-2xl font-bold text-[#f2f7f2] sm:text-3xl">
+                  Screenshots &amp; Gameplay
+                </h2>
+              </div>
+              <span class="font-mono text-xs text-[#9eb8aa]">
+                {footage.length} {footage.length === 1 ? 'item' : 'items'} · tap to enlarge
+              </span>
+            </div>
+            <GalleryGrid items={footage} borderHover={accent.borderHover} />
+          </div>
+        )}
+
+        {artwork.length > 0 && (
+          <div class:list={[footage.length > 0 ? 'mt-14' : '']}>
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p class:list={['font-mono text-xs font-bold uppercase tracking-widest', accent.text]}>
+                  Visual Archive
+                </p>
+                <h2 class="mt-1 text-2xl font-bold text-[#f2f7f2] sm:text-3xl">
+                  Key Art &amp; Concepts
+                </h2>
+              </div>
+              <span class="font-mono text-xs text-[#9eb8aa]">Tap any image to inspect full-size</span>
+            </div>
+            <GalleryGrid items={artwork} borderHover={accent.borderHover} featureFirst={footage.length === 0} />
+          </div>
+        )}
+      </section>
+    )}
+
+    <!-- Main Body + Spec Sidebar -->
+    <div class="mt-12 grid gap-8 lg:grid-cols-12">
+      <div class="prose-snack lg:col-span-8">
+        <Content />
+      </div>
+
+      <aside class="space-y-5 lg:col-span-4">
+        <div class="rounded-2xl border-2 border-[#2c4c3f] bg-[#13231d] p-5 shadow-[4px_4px_0_0_#050a08]">
+          <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-[#9eb8aa]">
+            Game Specs
+          </h2>
+          <dl class="mt-4 space-y-3 text-sm">
+            <div class="flex justify-between gap-4 border-b border-[#2c4c3f]/70 pb-2.5">
+              <dt class="text-[#9eb8aa]">Status</dt>
+              <dd class="font-semibold text-[#f2f7f2]">{status.label}</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-[#2c4c3f]/70 pb-2.5">
+              <dt class="text-[#9eb8aa]">Platforms</dt>
+              <dd class="font-semibold text-[#f2f7f2]">{game.data.platforms.join(', ')}</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-[#2c4c3f]/70 pb-2.5">
+              <dt class="text-[#9eb8aa]">Browser Demo</dt>
+              <dd class="font-semibold text-[#f2f7f2]">
+                {game.data.demo ? 'Available' : 'Coming Soon'}
+              </dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-[#9eb8aa]">Studio</dt>
+              <dd class="font-semibold text-[#52d681]">Snackpack Games</dd>
+            </div>
+          </dl>
+        </div>
+
+        {game.data.demo && game.data.demo.controls.length > 0 && (
+          <div class="rounded-2xl border-2 border-[#2c4c3f] bg-[#13231d] p-5 shadow-[4px_4px_0_0_#050a08]">
+            <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-[#9eb8aa]">
+              Demo Controls
+            </h2>
+            <ul class="mt-4 space-y-2.5">
+              {game.data.demo.controls.map((control) => (
+                <li class="flex items-center justify-between gap-3 text-xs">
+                  <span class="kbd-key">{control.keys}</span>
+                  <span class="text-right text-[#9eb8aa]">{control.action}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+
+    <!-- More Games -->
+    {otherGames.length > 0 && (
+      <section class="mt-16 border-t-2 border-[#2c4c3f] pt-10">
+        <h2 class="text-2xl font-bold text-[#f2f7f2]">More from Snackpack Games</h2>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          {otherGames.map((other) => {
+            const otherAccent = ACCENT_STYLES[other.data.accent];
+            return (
+              <a
+                href={`/games/${other.id}`}
+                class:list={[
+                  'card-arcade flex items-center justify-between gap-4 rounded-2xl p-4',
+                  otherAccent.borderHover,
+                ]}
+              >
+                <div>
+                  <p class="font-display text-lg font-bold text-[#f2f7f2]">{other.data.title}</p>
+                  <p class="mt-0.5 text-xs text-[#9eb8aa]">{other.data.tagline}</p>
+                </div>
+                <span class:list={['font-mono text-xs font-bold shrink-0', otherAccent.text]}>
+                  View →
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
+  </article>
+
+  <!-- Native Lightbox Dialog for Gallery Art -->
+  <dialog
+    id="gallery-lightbox"
+    class="m-auto max-h-[92vh] max-w-5xl w-[calc(100%-2rem)] overflow-hidden rounded-3xl border-2 border-[#2c4c3f] bg-[#0c1713] p-0 text-[#f2f7f2] shadow-[0_24px_80px_rgba(0,0,0,0.85)] backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+  >
+    <div class="flex items-center justify-between gap-4 border-b border-[#2c4c3f] px-5 py-3.5">
+      <div class="min-w-0">
+        <p id="lightbox-title" class="truncate font-display text-base font-bold text-[#f2f7f2]" />
+        <p id="lightbox-caption" class="truncate text-xs text-[#9eb8aa]" />
+      </div>
+      <div class="flex shrink-0 items-center gap-1.5">
+      <button
+        type="button"
+        id="lightbox-prev"
+        class="btn-arcade rounded-xl bg-[#172b23] px-3 py-1.5 text-xs text-[#f2f7f2]"
+        aria-label="Previous image"
+      >
+        ←
+      </button>
+      <button
+        type="button"
+        id="lightbox-next"
+        class="btn-arcade rounded-xl bg-[#172b23] px-3 py-1.5 text-xs text-[#f2f7f2]"
+        aria-label="Next image"
+      >
+        →
+      </button>
+      <button
+        type="button"
+        id="lightbox-close"
+        class="btn-arcade shrink-0 rounded-xl bg-[#172b23] px-3 py-1.5 text-xs text-[#f2f7f2]"
+      >
+        Close ✕
+      </button>
+      </div>
+    </div>
+    <div class="flex max-h-[78vh] items-center justify-center bg-[#08110e] p-3 sm:p-5">
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="max-h-[72vh] w-auto max-w-full rounded-xl object-contain"
+      />
+    </div>
+  </dialog>
+</BaseLayout>
+
+<script>
+  const dialog = document.getElementById('gallery-lightbox') as HTMLDialogElement | null;
+  const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const titleEl = document.getElementById('lightbox-title');
+  const captionEl = document.getElementById('lightbox-caption');
+  const closeBtn = document.getElementById('lightbox-close');
+  const items = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gallery-item]'));
+
+  let current = 0;
+
+  function show(index: number) {
+    if (!dialog || !imgEl || items.length === 0) return;
+    current = (index + items.length) % items.length;
+    const item = items[current];
+    const title = item.dataset.title ?? '';
+    const pixelated = item.dataset.pixelated === 'true';
+    imgEl.src = item.dataset.src ?? '';
+    imgEl.alt = title;
+    imgEl.style.imageRendering = pixelated ? 'pixelated' : 'auto';
+    imgEl.style.minHeight = pixelated ? '240px' : '';
+    if (titleEl) titleEl.textContent = title;
+    if (captionEl) captionEl.textContent = item.dataset.caption ?? '';
+    if (!dialog.open) dialog.showModal();
+  }
+
+  items.forEach((item, index) => item.addEventListener('click', () => show(index)));
+
+  const prevBtn = document.getElementById('lightbox-prev');
+  const nextBtn = document.getElementById('lightbox-next');
+  if (items.length < 2) {
+    prevBtn?.classList.add('hidden');
+    nextBtn?.classList.add('hidden');
+  }
+  prevBtn?.addEventListener('click', () => show(current - 1));
+  nextBtn?.addEventListener('click', () => show(current + 1));
+  dialog?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+
+  closeBtn?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>

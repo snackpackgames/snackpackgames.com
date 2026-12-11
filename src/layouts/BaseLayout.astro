@@ -1,0 +1,164 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  wide?: boolean;
+}
+
+const {
+  title,
+  description = SITE.description,
+  wide = false,
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
+const canonicalURL = new URL(Astro.url.pathname, SITE.url);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0c1713" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:image" content={new URL('/images/brand/logo.jpg', SITE.url)} />
+
+    <!-- Google Fonts (graceful system fallback if offline) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <header class="sticky top-0 z-40 border-b-2 border-[#2c4c3f] bg-[#0c1713]/90 backdrop-blur-md">
+      <div class:list={['mx-auto flex items-center justify-between gap-4 px-5 py-3.5 sm:py-4', wide ? 'max-w-7xl' : 'max-w-6xl']}>
+        <a href="/" class="group inline-flex items-center gap-3.5">
+          <span class="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#050a08] bg-[#f6f3ec] p-1.5 shadow-[3px_3px_0_0_#050a08] transition-transform group-hover:-rotate-3">
+            <img
+              src="/images/brand/logo.jpg"
+              alt="Snackpack Games logo"
+              class="h-full w-full object-contain"
+            />
+          </span>
+          <span class="flex flex-col leading-none">
+            <span class="font-display text-lg font-bold tracking-tight text-[#f2f7f2]">
+              Snackpack <span class="text-[#52d681]">Games</span>
+            </span>
+            <span class="mt-0.5 font-mono text-[10px] tracking-wider text-[#9eb8aa]">
+              {SITE.tagline}
+            </span>
+          </span>
+        </a>
+
+        <nav class="flex items-center gap-2 sm:gap-5 text-sm font-semibold">
+          <a href="/#games" class="rounded-lg px-2.5 py-1.5 text-[#9eb8aa] transition-colors hover:text-[#f2f7f2]">
+            Games
+          </a>
+          <a href="/#about" class="hidden sm:inline-block rounded-lg px-2.5 py-1.5 text-[#9eb8aa] transition-colors hover:text-[#f2f7f2]">
+            Studio
+          </a>
+          {SITE.links.itch && (
+            <a
+              href={SITE.links.itch}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hidden md:inline-block rounded-lg px-2.5 py-1.5 text-[#ff9999] transition-colors hover:text-[#f2f7f2]"
+            >
+              itch.io
+            </a>
+          )}
+          {SITE.links.steam && (
+            <a
+              href={SITE.links.steam}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hidden md:inline-block rounded-lg px-2.5 py-1.5 text-[#9cd8fa] transition-colors hover:text-[#f2f7f2]"
+            >
+              Steam
+            </a>
+          )}
+          <a
+            href="/#games"
+            class="btn-arcade rounded-xl bg-[#f5b841] px-3.5 py-1.5 text-xs text-[#161106] hover:bg-[#f7c55f]"
+          >
+            Play Demos
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="mt-20 border-t-2 border-[#2c4c3f] bg-[#08110e]">
+      <div class:list={['mx-auto flex flex-col gap-8 px-5 py-10 sm:flex-row sm:items-center sm:justify-between', wide ? 'max-w-7xl' : 'max-w-6xl']}>
+        <div class="flex items-center gap-4">
+          <span class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#050a08] bg-[#f6f3ec] p-1.5 shadow-[3px_3px_0_0_#050a08]">
+            <img
+              src="/images/brand/logo.jpg"
+              alt="Snackpack Games logo"
+              class="h-full w-full object-contain"
+              loading="lazy"
+            />
+          </span>
+          <div>
+            <p class="font-display text-lg font-bold text-[#f2f7f2]">
+              Snackpack <span class="text-[#52d681]">Games</span>
+            </p>
+            <p class="mt-0.5 max-w-md text-sm text-[#9eb8aa]">
+              {SITE.tagline} — Home of Rubbley, Fiber, Ansible, The Cosmic Parade, and whatever we cook up next.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+          {SITE.links.itch ? (
+            <a href={SITE.links.itch} target="_blank" rel="noopener noreferrer" class="rounded-lg border border-[#2c4c3f] bg-[#13231d] px-3 py-1.5 text-[#f2f7f2] hover:border-[#fa5c5c]">
+              itch.io ↗
+            </a>
+          ) : (
+            <span class="rounded-lg border border-dashed border-[#2c4c3f] px-3 py-1.5 text-[#9eb8aa]/75">
+              itch.io (soon)
+            </span>
+          )}
+
+          {SITE.links.steam ? (
+            <a href={SITE.links.steam} target="_blank" rel="noopener noreferrer" class="rounded-lg border border-[#2c4c3f] bg-[#13231d] px-3 py-1.5 text-[#f2f7f2] hover:border-[#66c0f4]">
+              Steam ↗
+            </a>
+          ) : (
+            <span class="rounded-lg border border-dashed border-[#2c4c3f] px-3 py-1.5 text-[#9eb8aa]/75">
+              Steam (soon)
+            </span>
+          )}
+
+          {SITE.links.email && (
+            <a href={`mailto:${SITE.links.email}`} class="rounded-lg border border-[#2c4c3f] bg-[#13231d] px-3 py-1.5 text-[#f2f7f2] hover:border-[#52d681]">
+              {SITE.links.email}
+            </a>
+          )}
+        </div>
+      </div>
+      <div class="border-t border-[#2c4c3f]/60 py-4 text-center font-mono text-[11px] text-[#9eb8aa]/70">
+        © {new Date().getFullYear()} {SITE.name}. {SITE.tagline} · Built with Astro &amp; hosted on Cloudflare Pages.
+      </div>
+    </footer>
+  </body>
+</html>

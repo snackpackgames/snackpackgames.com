@@ -1,0 +1,349 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GameCard from '../components/GameCard.astro';
+import { SITE, TEAM } from '../data/site';
+import { ACCENT_STYLES, STATUS_META, getDemoHref, sortGames } from '../lib/games';
+
+const teamBadgeStyles = {
+  fern: 'bg-[#52d681]/15 text-[#52d681] border-[#52d681]/35',
+  honey: 'bg-[#f5b841]/15 text-[#f5b841] border-[#f5b841]/35',
+  ember: 'bg-[#f27c5c]/15 text-[#f27c5c] border-[#f27c5c]/35',
+} as const;
+
+const games = sortGames(await getCollection('games'));
+const playableGames = games.filter((g) => Boolean(g.data.demo));
+const primaryDemoGame = playableGames[0];
+const primaryDemoHref = primaryDemoGame ? getDemoHref(primaryDemoGame) : null;
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="mx-auto max-w-6xl px-5 pt-12 pb-14 sm:pt-16 sm:pb-20">
+    <div class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 rounded-full border-2 border-[#2c4c3f] bg-[#13231d] px-3.5 py-1.5 font-mono text-xs font-semibold text-[#f5b841] shadow-[3px_3px_0_0_#050a08]">
+          <span class="h-2 w-2 rounded-full bg-[#52d681]" />
+          Snackpack Games · Indie Studio
+        </div>
+
+        <h1 class="mt-6 text-4xl font-bold leading-[1.05] text-[#f2f7f2] sm:text-6xl">
+          Bite-sized games.
+          <span class="block text-[#52d681]">Let&apos;s Play :)</span>
+        </h1>
+
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-[#9eb8aa] sm:text-lg">
+          We&apos;re an independent game studio crafting tactile, replayable games — including
+          <strong class="text-[#f2f7f2]">Rubbley</strong>, <strong class="text-[#f2f7f2]">Fiber</strong>,
+          <strong class="text-[#f2f7f2]">Ansible</strong>, and <strong class="text-[#f2f7f2]">The Cosmic Parade</strong>. Try live demos right in your browser,
+          and follow along as our itch.io and Steam pages launch.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          {primaryDemoHref && primaryDemoGame ? (
+            <a
+              href={primaryDemoHref}
+              class="btn-arcade rounded-xl bg-[#52d681] px-5 py-3 text-sm text-[#091911] hover:bg-[#6de096]"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M6.3 3.7A1.5 1.5 0 0 0 4 5v10a1.5 1.5 0 0 0 2.3 1.3l8-5a1.5 1.5 0 0 0 0-2.6l-8-5Z" />
+              </svg>
+              <span>Play {primaryDemoGame.data.title} Demo</span>
+            </a>
+          ) : null}
+
+          <a
+            href="#games"
+            class="btn-arcade rounded-xl bg-[#13231d] border-[#2c4c3f] px-5 py-3 text-sm text-[#f2f7f2] hover:bg-[#1e382d]"
+          >
+            Explore the Lineup ↓
+          </a>
+        </div>
+      </div>
+
+      <!-- Studio Lineup "Cartridge Rack" -->
+      <div class="lg:col-span-5">
+        <div class="panel-arcade rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between border-b-2 border-[#2c4c3f] pb-3.5">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#9eb8aa]">
+              Studio Cartridge Rack
+            </span>
+            <span class="rounded-md bg-[#0c1713] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#52d681]">
+              {games.length} Titles · {playableGames.length} Demo Live
+            </span>
+          </div>
+
+          <div class="mt-4 space-y-3">
+            {games.map((game, index) => {
+              const accent = ACCENT_STYLES[game.data.accent];
+              const status = STATUS_META[game.data.status];
+              const demoHref = getDemoHref(game);
+              return (
+                <a
+                  href={demoHref ?? `/games/${game.id}`}
+                  class:list={[
+                    'group flex items-center justify-between gap-3 rounded-2xl border border-[#2c4c3f] bg-[#0c1713] p-3.5 transition-all hover:-translate-y-0.5',
+                    accent.borderHover,
+                  ]}
+                >
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span
+                      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#050a08] font-mono text-sm font-bold text-[#091911]"
+                      style={`background-color: ${accent.hex};`}
+                    >
+                      0{index + 1}
+                    </span>
+                    <div class="min-w-0">
+                      <p class="truncate font-display text-base font-bold text-[#f2f7f2]">
+                        {game.data.title}
+                      </p>
+                      <p class="truncate text-xs text-[#9eb8aa]">
+                        {game.data.genres.join(' · ')}
+                      </p>
+                    </div>
+                  </div>
+                  <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#2c4c3f] bg-[#13231d] px-2.5 py-1 font-mono text-[11px] text-[#f2f7f2]">
+                    <span class:list={['h-2 w-2 rounded-full', status.dot]} />
+                    {demoHref ? 'Play' : 'Soon'}
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Games Catalog -->
+  <section id="games" class="mx-auto max-w-6xl px-5 py-10 scroll-mt-20">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="font-mono text-xs font-bold uppercase tracking-widest text-[#52d681]">
+          Our Games
+        </p>
+        <h2 class="mt-1 text-3xl font-bold text-[#f2f7f2] sm:text-4xl">
+          Fresh from the Snackpack
+        </h2>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter games">
+        <button
+          type="button"
+          data-filter="all"
+          class="filter-btn btn-arcade rounded-xl bg-[#52d681] px-3.5 py-1.5 text-xs text-[#091911]"
+        >
+          All ({games.length})
+        </button>
+        <button
+          type="button"
+          data-filter="playable"
+          class="filter-btn btn-arcade rounded-xl bg-[#13231d] px-3.5 py-1.5 text-xs text-[#f2f7f2]"
+        >
+          Playable in Browser ({playableGames.length})
+        </button>
+        <button
+          type="button"
+          data-filter="in-development"
+          class="filter-btn btn-arcade rounded-xl bg-[#13231d] px-3.5 py-1.5 text-xs text-[#f2f7f2]"
+        >
+          In Development
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2" id="games-grid">
+      {games.map((game) => (
+        <GameCard game={game} />
+      ))}
+    </div>
+
+    <p
+      id="games-empty"
+      class="mt-8 hidden rounded-2xl border-2 border-dashed border-[#2c4c3f] bg-[#13231d]/60 p-8 text-center font-mono text-sm text-[#9eb8aa]"
+    >
+      No games match that filter yet — check back soon!
+    </p>
+  </section>
+
+  <!-- Studio / About -->
+  <section id="about" class="mx-auto max-w-6xl px-5 py-14 scroll-mt-20">
+    <div class="panel-arcade rounded-3xl p-6 sm:p-10">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-6">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-[#f5b841]">
+            About the Studio
+          </p>
+          <h2 class="mt-2 text-3xl font-bold text-[#f2f7f2]">
+            Made by friends. <span class="text-[#52d681]">Let&apos;s Play :)</span>
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-[#9eb8aa] sm:text-base">
+            {SITE.name} is a three-person indie studio made up of
+            <strong class="text-[#f2f7f2]">Brendon Roberto</strong>,
+            <strong class="text-[#f2f7f2]">Stephen Cassidy</strong>, and
+            <strong class="text-[#f2f7f2]">Dana Cassidy</strong>. Brendon and Stephen went to
+            middle school together and have been friends ever since — now, alongside Dana, we
+            bring together art and programming to make games we love.
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-[#9eb8aa] sm:text-base">
+            Whenever a game supports it, we put a live browser demo right here on the site, with
+            full releases heading to itch.io and Steam as they come together.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-2.5">
+            {SITE.links.itch ? (
+              <a
+                href={SITE.links.itch}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-arcade rounded-xl bg-[#fa5c5c] px-4 py-2 text-xs text-[#091911]"
+              >
+                Follow on itch.io ↗
+              </a>
+            ) : (
+              <span class="rounded-xl border border-dashed border-[#2c4c3f] bg-[#0c1713] px-3.5 py-2 font-mono text-xs text-[#9eb8aa]/80">
+                itch.io Studio Page · Coming Soon
+              </span>
+            )}
+
+            {SITE.links.steam ? (
+              <a
+                href={SITE.links.steam}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-arcade rounded-xl bg-[#66c0f4] px-4 py-2 text-xs text-[#091911]"
+              >
+                Steam Developer Page ↗
+              </a>
+            ) : (
+              <span class="rounded-xl border border-dashed border-[#2c4c3f] bg-[#0c1713] px-3.5 py-2 font-mono text-xs text-[#9eb8aa]/80">
+                Steam Developer Page · Coming Soon
+              </span>
+            )}
+          </div>
+        </div>
+
+        <!-- Studio Intro Animation -->
+        <div class="lg:col-span-6">
+          <div class="relative overflow-hidden rounded-2xl border-2 border-[#2c4c3f] bg-[#f6f3ec] shadow-[4px_4px_0_0_#050a08]">
+            <video
+              id="studio-intro-video"
+              src="/images/brand/studio-animation.mp4"
+              poster="/images/brand/logo.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              class="block aspect-video w-full object-cover"
+            />
+            <div class="absolute right-3 bottom-3 flex items-center gap-1.5">
+              <button
+                type="button"
+                id="studio-video-replay"
+                class="btn-arcade rounded-lg bg-[#0c1713]/90 px-2.5 py-1 font-mono text-[11px] text-[#f2f7f2] hover:bg-[#172b23]"
+                title="Replay animation"
+              >
+                ↻ Replay
+              </button>
+              <button
+                type="button"
+                id="studio-video-sound"
+                class="btn-arcade rounded-lg bg-[#52d681] px-2.5 py-1 font-mono text-[11px] text-[#091911] hover:bg-[#6de096]"
+                aria-pressed="false"
+                title="Toggle sound"
+              >
+                🔇 Sound Off
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 border-t border-[#2c4c3f]/80 pt-7">
+        <p class="font-mono text-xs font-bold uppercase tracking-widest text-[#9eb8aa]">
+          The Devs
+        </p>
+        <div class="mt-4 grid gap-4 sm:grid-cols-3">
+          {TEAM.map((member) => (
+            <div class="flex items-center gap-3.5 rounded-2xl border border-[#2c4c3f] bg-[#0c1713] p-4">
+              <div
+                class:list={[
+                  'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border font-mono text-sm font-bold',
+                  teamBadgeStyles[member.accent],
+                ]}
+              >
+                {member.initials}
+              </div>
+              <div class="min-w-0">
+                <h3 class="truncate text-base font-bold text-[#f2f7f2]">{member.name}</h3>
+                <p class="mt-0.5 font-mono text-xs text-[#9eb8aa]">{member.role}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-game-card]'));
+  const emptyState = document.getElementById('games-empty');
+
+  function applyFilter(filter: string) {
+    let visible = 0;
+
+    for (const card of cards) {
+      const hasDemo = card.dataset.hasDemo === 'true';
+      const status = card.dataset.status ?? '';
+      const show =
+        filter === 'all' ||
+        (filter === 'playable' && hasDemo) ||
+        (filter === 'in-development' && (status === 'in-development' || status === 'prototype'));
+
+      card.classList.toggle('hidden', !show);
+      if (show) visible += 1;
+    }
+
+    emptyState?.classList.toggle('hidden', visible > 0);
+
+    for (const btn of buttons) {
+      const active = btn.dataset.filter === filter;
+      btn.classList.toggle('bg-[#52d681]', active);
+      btn.classList.toggle('text-[#091911]', active);
+      btn.classList.toggle('bg-[#13231d]', !active);
+      btn.classList.toggle('text-[#f2f7f2]', !active);
+    }
+  }
+
+  for (const btn of buttons) {
+    btn.addEventListener('click', () => {
+      applyFilter(btn.dataset.filter ?? 'all');
+    });
+  }
+
+  // Studio animation sound & replay controls
+  const studioVideo = document.getElementById('studio-intro-video') as HTMLVideoElement | null;
+  const soundBtn = document.getElementById('studio-video-sound');
+  const replayBtn = document.getElementById('studio-video-replay');
+
+  soundBtn?.addEventListener('click', () => {
+    if (!studioVideo) return;
+    studioVideo.muted = !studioVideo.muted;
+    if (!studioVideo.muted) {
+      studioVideo.currentTime = 0;
+      studioVideo.play().catch(() => {});
+    }
+    const unmuted = !studioVideo.muted;
+    soundBtn.textContent = unmuted ? '🔊 Sound On' : '🔇 Sound Off';
+    soundBtn.setAttribute('aria-pressed', String(unmuted));
+  });
+
+  replayBtn?.addEventListener('click', () => {
+    if (!studioVideo) return;
+    studioVideo.currentTime = 0;
+    studioVideo.play().catch(() => {});
+  });
+</script>

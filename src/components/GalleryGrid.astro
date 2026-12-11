@@ -1,0 +1,107 @@
+---
+import type { GalleryItem } from '../lib/games';
+
+interface Props {
+  items: GalleryItem[];
+  borderHover: string;
+  /** Make the first item span two columns. */
+  featureFirst?: boolean;
+}
+
+const { items, borderHover, featureFirst = true } = Astro.props;
+
+const kindLabels: Record<string, string> = {
+  concept: 'Concept Art',
+  'key-art': 'Key Art',
+  screenshot: 'Screenshot',
+  logo: 'Logo',
+  sprite: 'Sprite',
+  video: 'Gameplay Clip',
+};
+---
+
+<div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  {items.map((item, idx) => {
+    const featured = featureFirst && idx === 0;
+    return item.kind === 'video' ? (
+      <div
+        class:list={[
+          'card-arcade flex flex-col overflow-hidden rounded-2xl',
+          borderHover,
+          featured ? 'sm:col-span-2 lg:col-span-2' : '',
+        ]}
+      >
+        <div
+          class:list={[
+            'relative w-full overflow-hidden border-b-2 border-[#2c4c3f] bg-black',
+            featured ? 'aspect-[16/9]' : 'aspect-[16/10]',
+          ]}
+        >
+          <video
+            src={item.src}
+            poster={item.poster}
+            controls
+            playsinline
+            loop
+            muted
+            preload={item.poster ? 'none' : 'metadata'}
+            class="h-full w-full object-contain bg-black"
+          />
+          <span class="pointer-events-none absolute top-3 left-3 rounded-full border border-[#2c4c3f] bg-[#0c1713]/90 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#f2f7f2] backdrop-blur-sm">
+            {kindLabels[item.kind] ?? item.kind}
+          </span>
+        </div>
+        <div class="p-4">
+          <p class="font-display text-base font-bold text-[#f2f7f2]">{item.title}</p>
+          {item.caption && <p class="mt-1 text-xs leading-relaxed text-[#9eb8aa]">{item.caption}</p>}
+        </div>
+      </div>
+    ) : (
+      <button
+        type="button"
+        data-gallery-item
+        data-src={item.src}
+        data-title={item.title}
+        data-caption={item.caption ?? ''}
+        data-pixelated={item.pixelated ? 'true' : 'false'}
+        class:list={[
+          'card-arcade group flex flex-col overflow-hidden rounded-2xl text-left cursor-pointer',
+          borderHover,
+          featured ? 'sm:col-span-2 lg:col-span-2' : '',
+        ]}
+      >
+        <div
+          class:list={[
+            'relative w-full overflow-hidden border-b-2 border-[#2c4c3f] bg-[#08110e]',
+            featured ? 'aspect-[16/9]' : 'aspect-[16/10]',
+          ]}
+        >
+          <img
+            src={item.src}
+            alt={item.title}
+            loading="lazy"
+            decoding="async"
+            class:list={[
+              'h-full w-full transition-transform duration-300 group-hover:scale-[1.03]',
+              item.pixelated ? '[image-rendering:pixelated]' : '',
+              item.kind === 'logo'
+                ? 'object-contain bg-black p-4'
+                : item.pixelated
+                  ? 'object-contain bg-[#0c1713] p-6'
+                  : item.fit === 'contain'
+                    ? 'object-contain bg-[#0c1713] p-2'
+                    : 'object-cover',
+            ]}
+          />
+          <span class="absolute top-3 left-3 rounded-full border border-[#2c4c3f] bg-[#0c1713]/90 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#f2f7f2] backdrop-blur-sm">
+            {kindLabels[item.kind] ?? item.kind}
+          </span>
+        </div>
+        <div class="p-4">
+          <p class="font-display text-base font-bold text-[#f2f7f2]">{item.title}</p>
+          {item.caption && <p class="mt-1 text-xs leading-relaxed text-[#9eb8aa]">{item.caption}</p>}
+        </div>
+      </button>
+    );
+  })}
+</div>

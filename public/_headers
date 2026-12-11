@@ -1,0 +1,19 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+# Self-hosted web game builds (HTML5 / WebGL / WASM)
+/demos/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+  Cross-Origin-Resource-Policy: same-origin
+
+# If a self-hosted demo inside /play/<slug> requires SharedArrayBuffer
+# (e.g. Godot 4 threaded web exports or threaded Unity/Rust WASM),
+# uncomment the headers below so the parent /play/* page is also cross-origin isolated.
+# Note: using 'credentialless' keeps most external embeds working while enabling SharedArrayBuffer
+# in modern Chromium/Firefox browsers.
+# /play/*
+#   Cross-Origin-Opener-Policy: same-origin
+#   Cross-Origin-Embedder-Policy: credentialless
