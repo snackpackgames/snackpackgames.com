@@ -47,27 +47,27 @@ const canonicalURL = new URL(Astro.url.pathname, SITE.url);
   </head>
   <body class="flex min-h-screen flex-col">
     <header class="sticky top-0 z-40 border-b-2 border-[#2c4c3f] bg-[#0c1713]/90 backdrop-blur-md">
-      <div class:list={['mx-auto flex items-center justify-between gap-4 px-5 py-3.5 sm:py-4', wide ? 'max-w-7xl' : 'max-w-6xl']}>
-        <a href="/" class="group inline-flex items-center gap-3.5">
-          <span class="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#050a08] bg-[#f6f3ec] p-1.5 shadow-[3px_3px_0_0_#050a08] transition-transform group-hover:-rotate-3">
+      <div class:list={['mx-auto flex items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-5 sm:py-4', wide ? 'max-w-7xl' : 'max-w-6xl']}>
+        <a href="/" class="group inline-flex min-w-0 items-center gap-2.5 sm:gap-3.5">
+          <span class="flex h-11 w-11 sm:h-16 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl sm:rounded-2xl border-2 border-[#050a08] bg-[#f6f3ec] p-1 sm:p-1.5 shadow-[3px_3px_0_0_#050a08] transition-transform group-hover:-rotate-3">
             <img
               src="/images/brand/logo.jpg"
               alt="Snackpack Games logo"
               class="h-full w-full object-contain"
             />
           </span>
-          <span class="flex flex-col leading-none">
-            <span class="font-display text-lg font-bold tracking-tight text-[#f2f7f2]">
+          <span class="flex min-w-0 flex-col leading-none">
+            <span class="whitespace-nowrap font-display text-[15px] max-[359px]:text-sm sm:text-lg font-bold tracking-tight text-[#f2f7f2]">
               Snackpack <span class="text-[#52d681]">Games</span>
             </span>
-            <span class="mt-0.5 font-mono text-[10px] tracking-wider text-[#9eb8aa]">
+            <span class="mt-0.5 whitespace-nowrap font-mono text-[10px] tracking-wider text-[#9eb8aa]">
               {SITE.tagline}
             </span>
           </span>
         </a>
 
-        <nav class="flex items-center gap-2 sm:gap-5 text-sm font-semibold">
-          <a href="/#games" class="rounded-lg px-2.5 py-1.5 text-[#9eb8aa] transition-colors hover:text-[#f2f7f2]">
+        <nav class="flex shrink-0 items-center gap-2 sm:gap-5 text-sm font-semibold">
+          <a href="/#games" class="hidden sm:inline-block rounded-lg px-2.5 py-1.5 text-[#9eb8aa] transition-colors hover:text-[#f2f7f2]">
             Games
           </a>
           <a href="/#about" class="hidden sm:inline-block rounded-lg px-2.5 py-1.5 text-[#9eb8aa] transition-colors hover:text-[#f2f7f2]">
@@ -95,7 +95,7 @@ const canonicalURL = new URL(Astro.url.pathname, SITE.url);
           )}
           <a
             href="/#games"
-            class="btn-arcade rounded-xl bg-[#f5b841] px-3.5 py-1.5 text-xs text-[#161106] hover:bg-[#f7c55f]"
+            class="btn-arcade whitespace-nowrap rounded-xl bg-[#f5b841] px-3 sm:px-3.5 py-1.5 text-xs text-[#161106] hover:bg-[#f7c55f]"
           >
             Play Demos
           </a>
