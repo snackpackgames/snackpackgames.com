@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 · Cartridge Not Found">
+  <section class="mx-auto flex max-w-2xl flex-col items-center px-5 py-24 text-center">
+    <div class="rounded-2xl border-2 border-[#2c4c3f] bg-[#13231d] px-4 py-1.5 font-mono text-xs font-bold text-[#f27c5c] shadow-[4px_4px_0_0_#050a08]">
+      ERROR 404
+    </div>
+    <h1 class="mt-6 text-4xl font-bold text-[#f2f7f2] sm:text-5xl">
+      Cartridge Not Found
+    </h1>
+    <p class="mt-4 text-base text-[#9eb8aa]">
+      Blow on the pins and try again — or head back to the Snackpack Games lineup.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/" class="btn-arcade rounded-xl bg-[#52d681] px-5 py-3 text-sm text-[#091911]">
+        Back to Home
+      </a>
+      <a href="/#games" class="btn-arcade rounded-xl bg-[#13231d] px-5 py-3 text-sm text-[#f2f7f2]">
+        Browse Games
+      </a>
+    </div>
+  </section>
+</BaseLayout>

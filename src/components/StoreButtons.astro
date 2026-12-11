@@ -1,0 +1,96 @@
+---
+import { ACCENT_STYLES, getDemoHref, shouldUsePlayerPage, type GameEntry } from '../lib/games';
+
+interface Props {
+  game: GameEntry;
+  showComingSoon?: boolean;
+  size?: 'sm' | 'md';
+}
+
+const { game, showComingSoon = true, size = 'md' } = Astro.props;
+const accent = ACCENT_STYLES[game.data.accent];
+const demoHref = getDemoHref(game);
+const externalDemo = Boolean(demoHref && !shouldUsePlayerPage(game));
+const { itch, steam } = game.data.links;
+
+const pad = size === 'sm' ? 'px-3.5 py-2 text-xs' : 'px-4 py-2.5 text-sm';
+---
+
+<div class="flex flex-wrap items-center gap-2.5">
+  {demoHref && (
+    <a
+      href={demoHref}
+      target={externalDemo ? '_blank' : undefined}
+      rel={externalDemo ? 'noopener noreferrer' : undefined}
+      class:list={['btn-arcade rounded-xl', pad, accent.button]}
+    >
+      <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path d="M6.3 3.7A1.5 1.5 0 0 0 4 5v10a1.5 1.5 0 0 0 2.3 1.3l8-5a1.5 1.5 0 0 0 0-2.6l-8-5Z" />
+      </svg>
+      <span>{game.data.demo?.label ?? 'Play Demo'}</span>
+      {externalDemo && (
+        <svg class="h-3.5 w-3.5 opacity-80" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M7 13 13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      )}
+    </a>
+  )}
+
+  {itch ? (
+    <a
+      href={itch}
+      target="_blank"
+      rel="noopener noreferrer"
+      class:list={[
+        'btn-arcade rounded-xl bg-[#fa5c5c] text-[#091911] hover:bg-[#ff7373]',
+        pad,
+      ]}
+    >
+      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M3.1 4.2 1.5 7.4c-.3.7-.2 2.4.7 3 .6.4 1.6.4 2.2-.1.7.6 1.9.6 2.6 0 .7.6 1.9.6 2.6 0 .7.6 1.9.6 2.6 0 .7.6 1.9.6 2.6 0 .7.6 1.9.6 2.6 0 .6.5 1.6.5 2.2.1.9-.6 1-2.3.7-3l-1.6-3.2c-.3-.6-1-.9-1.7-.9H4.8c-.7 0-1.4.3-1.7.9ZM4 12.2v6.6c0 1.2 1 2.2 2.2 2.2h11.6c1.2 0 2.2-1 2.2-2.2v-6.6c-.8.4-1.7.4-2.5 0-.8.5-1.9.5-2.7 0-.8.5-1.9.5-2.7 0-.8.5-1.9.5-2.7 0-.8.5-1.9.5-2.7 0-.8.4-1.7.4-2.7 0Zm4.5 2.3h2v1.5h1.5v-1.5h2V16h1.5v2.2h-8.5V16h1.5v-1.5Z" />
+      </svg>
+      <span>itch.io</span>
+    </a>
+  ) : (
+    showComingSoon && (
+      <span
+        class:list={[
+          'inline-flex items-center gap-1.5 rounded-xl border border-dashed border-[#2c4c3f] bg-[#0c1713]/75 font-mono text-[#9eb8aa]/80',
+          pad,
+        ]}
+        title="itch.io page coming soon"
+      >
+        itch.io · Soon
+      </span>
+    )
+  )}
+
+  {steam ? (
+    <a
+      href={steam}
+      target="_blank"
+      rel="noopener noreferrer"
+      class:list={[
+        'btn-arcade rounded-xl bg-[#66c0f4] text-[#091911] hover:bg-[#84cef7]',
+        pad,
+      ]}
+    >
+      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2a10 10 0 0 0-9.8 8.1l5.2 2.1a2.9 2.9 0 0 1 1.6-.5h.2l2.4-3.4v-.1a3.8 3.8 0 1 1 3.8 3.8h-.1l-3.4 2.4v.2a2.9 2.9 0 0 1-5.8.4L2.4 13.5A10 10 0 1 0 12 2Zm3.4 3.8a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6Zm0 1a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Zm-6.4 6.1a1.9 1.9 0 0 0-.7.1l1.2.5a1.4 1.4 0 1 1-1.1 2.6l-1.2-.5a1.9 1.9 0 1 0 1.8-2.7Z" />
+      </svg>
+      <span>Steam</span>
+    </a>
+  ) : (
+    showComingSoon && (
+      <span
+        class:list={[
+          'inline-flex items-center gap-1.5 rounded-xl border border-dashed border-[#2c4c3f] bg-[#0c1713]/75 font-mono text-[#9eb8aa]/80',
+          pad,
+        ]}
+        title="Steam page coming soon"
+      >
+        Steam · Soon
+      </span>
+    )
+  )}
+</div>
