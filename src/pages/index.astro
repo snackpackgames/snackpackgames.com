@@ -230,17 +230,17 @@ const primaryDemoHref = primaryDemoGame ? getDemoHref(primaryDemoGame) : null;
 
         <!-- Studio Intro Animation -->
         <div class="lg:col-span-6">
-          <div class="relative overflow-hidden rounded-2xl border-2 border-[#2c4c3f] bg-[#f6f3ec] shadow-[4px_4px_0_0_#050a08]">
+          <div class="relative mx-auto max-w-[460px] overflow-hidden rounded-2xl border-2 border-[#2c4c3f] bg-[#e5e4e2] shadow-[4px_4px_0_0_#050a08]">
             <video
               id="studio-intro-video"
               src="/images/brand/studio-animation.mp4"
-              poster="/images/brand/logo.jpg"
+              poster="/images/brand/logo.png"
               autoplay
               muted
               loop
               playsinline
               preload="metadata"
-              class="block aspect-video w-full object-cover"
+              class="block aspect-square w-full object-contain"
             />
             <div class="absolute right-3 bottom-3 flex items-center gap-1.5">
               <button
