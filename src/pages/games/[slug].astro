@@ -4,6 +4,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import GameCover from '../../components/GameCover.astro';
 import StoreButtons from '../../components/StoreButtons.astro';
 import GalleryGrid from '../../components/GalleryGrid.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts } from '../../lib/blog';
 import { ACCENT_STYLES, STATUS_META, sortGames } from '../../lib/games';
 
 export async function getStaticPaths() {
@@ -19,6 +21,7 @@ export async function getStaticPaths() {
 
 const { game, otherGames } = Astro.props;
 const { Content } = await render(game);
+const posts = (await getPosts()).filter((post) => post.data.game === game.id);
 const accent = ACCENT_STYLES[game.data.accent];
 const status = STATUS_META[game.data.status];
 
@@ -206,6 +209,21 @@ const artwork = game.data.gallery.filter((item) => !isFootage(item.kind));
         )}
       </aside>
     </div>
+
+    <!-- From the Blog -->
+    {posts.length > 0 && (
+      <section class="mt-16 border-t-2 border-[#2c4c3f] pt-10">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <h2 class="text-2xl font-bold text-[#f2f7f2]">From the blog</h2>
+          <a href={`/blog/?game=${game.id}`} class:list={['font-mono text-xs font-bold hover:underline', accent.text]}>
+            All {posts.length} posts →
+          </a>
+        </div>
+        <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.slice(0, 3).map((post) => <PostCard post={post} game={game} heading="h3" />)}
+        </div>
+      </section>
+    )}
 
     <!-- More Games -->
     {otherGames.length > 0 && (

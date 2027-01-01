@@ -62,6 +62,14 @@ Both **self-hosted** and **external** demos are supported:
 ### 4. Custom cover art
 Drop game artwork into `public/images/games/<slug>.webp` (or `.png`) and set `coverImage: /images/games/<slug>.webp` in the game's frontmatter. Until provided, bespoke placeholder artwork is rendered automatically.
 
+### 4. Writing blog posts
+Each post is a Markdown file in `src/content/blog/`, and the file name becomes its URL (`/blog/<slug>/`). The frontmatter schema is in `src/content.config.ts`.
+
+- `date` is the day the work merged, so posts line up with the PRs they cover.
+- `game` picks the tag, the accent color and the game page the post shows up on.
+- `originalUrl` marks a post that first ran on brendonroberto.com and points search engines there. Add `revised: true` once the version here differs from the original.
+- Post images and videos go in `public/images/blog/<slug>/`.
+
 ## Deploying to Cloudflare Pages
 
 1. Connect this repository in **Cloudflare Dashboard → Workers & Pages → Create → Pages**.

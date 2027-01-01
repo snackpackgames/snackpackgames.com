@@ -1,0 +1,160 @@
+/* Blog post bodies. Posts are Markdown with some raw HTML (figures, tables,
+   diagrams); the variables are what that HTML and the gravity post draw with. */
+.post {
+  --fg: var(--color-ink);
+  --muted: var(--color-ink-muted);
+  --accent: var(--color-forest-fern);
+  --rule: var(--color-border-subtle);
+  --panel: var(--color-surface-raised);
+  color: #d5e2da;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.post p, .post ul, .post ol { margin: 0 0 1em; }
+.post > p:first-child { font-size: 1.125em; color: var(--muted); }
+.post a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.post b, .post strong { color: var(--fg); font-weight: 700; }
+.post h2 { margin: 2em 0 0.5em; font-size: 1.6em; font-weight: 700; line-height: 1.2; color: var(--fg); }
+.post h3 { margin: 1.6em 0 0.4em; font-size: 1.2em; font-weight: 700; color: var(--fg); }
+.post ul { list-style: disc; padding-left: 1.4em; }
+.post ol { list-style: decimal; padding-left: 1.4em; }
+.post li { margin-bottom: 0.4em; }
+.post li::marker { color: var(--accent); }
+.post blockquote, .post .callout { margin: 1.5em 0; padding: 0.9em 1.2em; background: var(--panel); border-left: 4px solid var(--accent); border-radius: 0 0.5rem 0.5rem 0; }
+.post blockquote p:last-child { margin: 0; }
+
+.post code { font-family: var(--font-mono); font-size: 0.85em; padding: 0.1em 0.35em; background: var(--panel); border-radius: 0.3rem; }
+.post pre { margin: 1.25em 0; padding: 1em; overflow-x: auto; font-family: var(--font-mono); font-size: 0.85em; line-height: 1.55; tab-size: 4; background: var(--color-surface-footer) !important; border: 1px solid var(--rule); border-radius: 0.6rem; }
+.post pre code { padding: 0; font-size: inherit; background: none; }
+
+.post .tablewrap { overflow-x: auto; }
+.post table { width: 100%; margin: 1em 0 1.5em; border-collapse: collapse; font-size: 0.95em; }
+.post th, .post td { padding: 0.45em 0.6em; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.post th { font-weight: 700; color: var(--fg); }
+.post .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.post figure { margin: 2em 0; }
+.post figure img, .post figure video { display: block; width: 100%; height: auto; border-radius: 0.6rem; border: 2px solid var(--rule); }
+.post figure img { cursor: zoom-in; }
+.post img.pixel, #post-lightbox img.pixel { image-rendering: pixelated; }
+.post img.pixel { padding: 1em; background: var(--panel); }
+.post figcaption { margin-top: 0.6em; font-size: 0.9em; color: var(--muted); text-align: center; }
+
+/* Side-by-side grids */
+.post .pair, .post .patches, .post .huds, .post .cast, .post .stats { display: grid; gap: 1em; margin: 1.5em 0; grid-template-columns: repeat(auto-fit, minmax(min(12em, 100%), 1fr)); }
+.post .patches.loop { grid-template-columns: repeat(auto-fit, minmax(min(18em, 100%), 1fr)); }
+.post .pair { align-items: start; }
+.post .huds { align-items: end; }
+.post .pair figure, .post .huds figure, .post .cast figure, .post .anims figure { margin: 0; }
+.post .cast img { aspect-ratio: 1; object-fit: cover; }
+.post .anims { display: flex; flex-wrap: wrap; justify-content: center; gap: 1em; }
+.post .anims img { width: 224px; height: 224px; }
+.post .keys img { width: 160px; height: 160px; }
+.post .stats { text-align: center; }
+.post .stats div { padding: 1em; background: var(--panel); border: 2px solid var(--rule); border-radius: 0.9rem; }
+.post .stats b { display: block; font-family: var(--font-display); font-size: 2.2em; line-height: 1.1; color: var(--accent); }
+
+/* Fiber's stitched patches */
+.post .patch { padding: 8px; background: var(--panel); border: 2px solid var(--rule); border-radius: 0.9rem; }
+.post > .patch { margin: 1.25em 0; }
+.post .patch > div { height: 100%; padding: 0.9em 1.1em; border: 2px dashed var(--rule); border-radius: 0.6rem; }
+.post .patch h3, .post .layers h3 { margin: 0 0 0.25em; }
+.post .patch p, .post .layers p { margin: 0; }
+.post .layers { margin: 1.5em 0; overflow: hidden; border: 2px solid var(--rule); border-radius: 0.9rem; }
+.post .layers > div { padding: 1em 1.4em; }
+.post .layers > div + div { border-top: 2px dashed var(--rule); }
+.post .layers .l1 { background: var(--color-surface-card); }
+.post .layers .l2 { background: var(--panel); }
+.post .layers .l3 { background: var(--color-surface-footer); }
+.post .layers .tag { font-family: var(--font-mono); font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+
+/* Lists drawn as cards */
+.post .stack, .post .stages { padding: 0; list-style: none; counter-reset: stage; }
+.post .stack li, .post .stages li { position: relative; margin: 0 0 0.6em; padding: 0.8em 1em; background: var(--panel); border: 1px solid var(--rule); border-radius: 0.6rem; }
+.post .stack b, .post .stages b { display: block; }
+.post .stages li { padding-left: 3.2em; }
+.post .stages li::before { position: absolute; top: 0.6em; left: 1em; counter-increment: stage; content: counter(stage); font-family: var(--font-display); font-size: 1.2em; font-weight: 700; color: var(--accent); }
+
+#post-lightbox { margin: auto; max-width: 96vw; max-height: 96vh; padding: 0; background: transparent; color: var(--color-ink); text-align: center; cursor: zoom-out; }
+#post-lightbox::backdrop { background: rgb(5 10 8 / 0.9); }
+#post-lightbox img { margin: 0 auto; max-width: 94vw; max-height: 86vh; border-radius: 0.6rem; }
+#post-lightbox img.pixel { height: 86vh; object-fit: contain; }
+#post-lightbox p { margin-top: 0.5rem; font-size: 0.9rem; }
+
+/* "How Rubbley's gravity works": diagrams, charts and the orbit lab. Its script
+   (public/scripts/blog/rubbley-physics.js) reads these variables too. */
+.post .physics {
+  --bg: var(--color-surface);
+  --plate: var(--color-surface-raised);
+  --accent: #84a3ff; /* acceleration, velocity, Rubbley */
+  --force: #f0b542; /* forces, impulses */
+  --good: #4cc78f;
+  --bad: #ff7a6b;
+  --mono: var(--font-mono);
+
+  .lede { font-size: 1.125em; color: var(--muted); }
+  h2 .n { margin-right: 0.6em; font-family: var(--mono); font-size: 0.6em; color: var(--accent); vertical-align: 3px; }
+  .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 4px 20px; padding-block: 14px; font-size: 0.9em; border-block: 1px solid var(--rule); }
+  .toc a { color: var(--fg); text-decoration: none; }
+  .toc span { margin-right: 8px; font-family: var(--mono); color: var(--accent); }
+  section { scroll-margin-top: 6rem; }
+  .plate { padding: 18px; background: var(--plate); border: 1px solid var(--rule); border-radius: 10px; }
+  .plate .scroll { overflow-x: auto; }
+  .plate .scroll svg { min-width: 560px; }
+  .formula { margin: 1.25em 0; padding: 14px 18px; overflow-x: auto; white-space: pre; font-family: var(--mono); font-size: 0.85em; background: var(--plate); border: 1px solid var(--rule); border-left: 3px solid var(--accent); }
+  .file { margin-bottom: -0.9em; font-family: var(--mono); font-size: 0.75em; color: var(--muted); }
+  pre .c { color: var(--muted); font-style: italic; }
+  pre .k { color: var(--accent); }
+
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font-family: var(--font-sans); font-size: 13px; fill: var(--fg); }
+  svg .mono { font-family: var(--mono); font-size: 12px; }
+  svg .mut { fill: var(--muted); }
+  svg .lbl-acc { fill: var(--accent); }
+  svg .lbl-force { fill: var(--force); }
+  svg .lbl-good { fill: var(--good); }
+  svg .lbl-bad { fill: var(--bad); }
+  .s-ink { stroke: var(--fg); fill: none; }
+  .s-mut { stroke: var(--muted); fill: none; }
+  .s-rule { stroke: var(--rule); fill: none; }
+  .s-acc { stroke: var(--accent); fill: none; }
+  .s-force { stroke: var(--force); fill: none; }
+  .s-good { stroke: var(--good); fill: none; }
+  .s-bad { stroke: var(--bad); fill: none; }
+  .f-plate { fill: var(--plate); }
+  .f-bg { fill: var(--bg); }
+  .f-acc { fill: var(--accent); }
+  .f-force { fill: var(--force); }
+  .f-fg { fill: var(--fg); }
+  .f-mut { fill: var(--muted); }
+  .f-accsoft { fill: var(--accent); fill-opacity: 0.12; }
+  .f-goodsoft { fill: var(--good); fill-opacity: 0.14; }
+  .dash { stroke-dasharray: 5 5; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 0.8em; color: var(--muted); }
+  .legend i { display: inline-block; width: 18px; height: 3px; margin-right: 6px; vertical-align: 4px; }
+
+  .lab { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 18px; align-items: start; }
+  .lab canvas { width: 100%; aspect-ratio: 1; background: var(--bg); border-radius: 8px; }
+  .controls { display: flex; flex-direction: column; gap: 14px; font-size: 0.85em; min-width: 0; }
+  .controls label { display: flex; flex-direction: column; gap: 4px; }
+  .controls .row { display: flex; flex-direction: row; align-items: center; gap: 8px; }
+  .controls input { accent-color: var(--accent); }
+  .controls input[type='range'] { width: 100%; }
+  .presets, .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { padding: 5px 12px; color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.primary { color: var(--bg); background: var(--accent); }
+  .readout { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .readout dt { color: var(--muted); }
+  .readout dd { text-align: right; }
+  .chip { padding: 3px 9px; font-family: var(--mono); color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; }
+  .chip.on { color: var(--good); border-color: var(--good); }
+  .chip.badc { color: var(--bad); border-color: var(--bad); }
+}
+
+@media (max-width: 680px) {
+  .post .physics .lab { grid-template-columns: minmax(0, 1fr); }
+}
