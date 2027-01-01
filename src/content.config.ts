@@ -79,4 +79,23 @@ const games = defineCollection({
   }),
 });
 
-export const collections = { games };
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    /** Dated to when the work merged, not when the post was written up. */
+    date: z.coerce.date(),
+    game: z.enum(['rubbley', 'fiber', 'ansible', 'cosmicparade']),
+    topic: z.enum(['feature', 'behind-the-scenes']).default('feature'),
+    author: z.string().default('Snackpack Games'),
+    /** Set when the post first ran elsewhere (e.g. brendonroberto.com). */
+    originalUrl: z.url().optional(),
+    /** The version here differs from the original, so it is its own canonical page. */
+    revised: z.boolean().default(false),
+    /** Thumbnail and social image; falls back to the game's cover. */
+    cover: z.string().optional(),
+  }),
+});
+
+export const collections = { games, blog };
